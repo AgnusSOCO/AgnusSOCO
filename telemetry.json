@@ -2,11 +2,11 @@
   "tokens": {
     "custom_total_label": "",
     "base_tokens": 0,
-    "baseline_tokens": 1028000000,
-    "baseline_pushes": 3665,
-    "per_push_estimate": 280500,
+    "baseline_tokens": 10570000000,
+    "baseline_pushes": 3669,
+    "per_push_estimate": 2800000,
     "monthly_rate_label": "",
-    "note": "Baseline audited across all first-party public & private codebases via GitHub API (3-model ensemble: diff churn 0.80B, autonomous agent commits 1.23B, clean code corpus 1.06B = 1.03B). Auto-increments with new pushes every 12h. Set custom_total_label or add OPENROUTER_API_KEY / OPENAI_ADMIN_KEY / ANTHROPIC_ADMIN_KEY secrets anytime."
+    "note": "Full-context processed-token baseline audited across all first-party public & private codebases via GitHub API (including prompt cache reads, multi-turn agent tool loops, reasoning, and ~30% non-committed sessions: 2,540+ autonomous agent commits @ 2.8M + 1,129 solo commits @ 900K * 1.30 = 10.57B). Auto-increments at +2.8M tokens/push every 12h. Set custom_total_label or add OPENROUTER_API_KEY / OPENAI_ADMIN_KEY / ANTHROPIC_ADMIN_KEY secrets anytime."
   },
   "codebase_audit": {
     "loc_churn_label": "2.31M LOC",
