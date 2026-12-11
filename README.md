@@ -40,9 +40,29 @@
 
 <div align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ai-engine-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ai-engine-light.svg" />
+    <img alt="AI Token and Compute Telemetry" src="./assets/ai-engine-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dna-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/dna-light.svg" />
+    <img alt="Shipping DNA Radar and Push Intensity" src="./assets/dna-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/velocity-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/velocity-light.svg" />
-    <img alt="12-Month Code Push Velocity & Shipping Rhythm" src="./assets/velocity-dark.svg" width="100%" />
+    <img alt="12-Month Code Push Velocity and Shipping Rhythm" src="./assets/velocity-dark.svg" width="100%" />
   </picture>
 </div>
 
@@ -70,30 +90,27 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="Production Stack & Capabilities" src="./assets/stack-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
+    <img alt="SOCO PWA Live Mission Control Terminal" src="./assets/terminal-dark.svg" width="100%" />
   </picture>
 </div>
 
 <br />
 
-### Selected Public Builds
-
-| Project | Stack | Highlights |
-| :--- | :--- | :--- |
-| [**`tesla-video-player`**](https://github.com/AgnusSOCO/tesla-video-player) | `TypeScript` · `WebCodecs` · `Canvas` | Open-source web app enabling YouTube playback in the Tesla browser via canvas rendering · [Live App](https://tesla-video-player-woad.vercel.app) |
-| [**`tesla-video-backend`**](https://github.com/AgnusSOCO/tesla-video-backend) | `Node.js 22` · `tRPC` · `Drizzle ORM` | Type-safe companion backend API handling video pipelines & Telegram auth |
-| [**`moltbot-sandbox`**](https://github.com/AgnusSOCO/moltbot-sandbox) | `TypeScript` · `Cloudflare Workers` | Autonomous OpenClaw AI agent runtime executing inside an isolated Cloudflare Sandbox |
-| [**`MexDental`**](https://github.com/AgnusSOCO/MexDental) | `Dart` · `Flutter` | Free, open-source offline-first, multi-device clinic management platform |
-| [**`physical_simulation`**](https://github.com/AgnusSOCO/physical_simulation) | `Next.js 16` · `React 19` · `Matter.js` | Interactive 2D physics scene editor with MySQL persistence & real-time elasticity |
-| [**`theden.live`**](https://github.com/AgnusSOCO/theden.live) | `JavaScript` · `Web` | Production web experience · [Live Site](https://theden-live.vercel.app) |
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img alt="Production Stack and Core Capabilities" src="./assets/stack-dark.svg" width="100%" />
+  </picture>
+</div>
 
 <br />
 
 <div align="center">
   <sub>
     <b>SOCO PWA</b> · Senior-led, security-first engineering across <b>Las Vegas, NV</b> &amp; <b>Mexico City, CDMX</b> since 1994.<br />
-    Telemetry, 3D skyline &amp; contribution snake auto-refresh every 12 hours via GitHub Actions.
+    Telemetry, AI compute HUD, DNA radar, 3D skyline &amp; contribution snake auto-refresh every 12 hours via GitHub Actions.
   </sub>
 </div>

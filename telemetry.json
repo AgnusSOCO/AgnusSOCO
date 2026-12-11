@@ -1,0 +1,20 @@
+{
+  "tokens": {
+    "custom_total_label": "",
+    "base_tokens": 0,
+    "per_push_estimate": 65000,
+    "monthly_rate_label": "",
+    "note": "Set custom_total_label (e.g. '1.8B') or base_tokens (integer) to show your exact tokens burned. Optionally add OPENROUTER_API_KEY, OPENAI_ADMIN_KEY, or ANTHROPIC_ADMIN_KEY as GitHub Actions secrets for live API sync."
+  },
+  "ai_models": [
+    { "name": "Claude Opus / Sonnet", "share": 46, "role": "Agents & Core" },
+    { "name": "GPT / Codex", "share": 28, "role": "Reasoning & Dev" },
+    { "name": "Gemini Pro", "share": 16, "role": "Long-Context" },
+    { "name": "Local & Edge LLMs", "share": 10, "role": "Zero-Trust" }
+  ],
+  "custom_stats": {
+    "runtime_label": "Multi-Agent Autonomous",
+    "uptime_label": "30+ Years Shipping",
+    "mode_label": "AI-NATIVE // HYPERDRIVE"
+  }
+}
