@@ -144,10 +144,10 @@ def load_telemetry_config() -> dict:
             "monthly_rate_label": "",
         },
         "ai_models": [
-            {"name": "Claude Opus / Sonnet", "share": 46, "role": "Architecture & Agents"},
-            {"name": "GPT / Codex", "share": 28, "role": "Reasoning & Tooling"},
-            {"name": "Gemini Pro", "share": 16, "role": "Long-Context & Vision"},
-            {"name": "Local & Edge LLMs", "share": 10, "role": "Private & Zero-Trust"},
+            {"name": "Autonomous PR Agents", "share": 52, "role": "Full-Stack Ship"},
+            {"name": "Architecture & Core", "share": 24, "role": "System Design"},
+            {"name": "Reasoning & Audits", "share": 15, "role": "Tests & Checks"},
+            {"name": "Zero-Trust & Edge", "share": 9, "role": "Private Runtime"},
         ],
         "custom_stats": {
             "runtime_label": "Multi-Agent Autonomous",
@@ -428,7 +428,7 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
         token_sub = (
             f"{monthly_rate_lbl} · Verified"
             if monthly_rate_lbl
-            else (f"Live + {', '.join(api_sources)}" if api_sources else "Tracked · telemetry.json")
+            else ("Live API Sync · Verified" if api_sources else "Tracked · telemetry.json")
         )
         token_mode = "VERIFIED"
     elif base_tokens > 0 or api_tokens > 0:
@@ -436,7 +436,7 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
         token_display = fmt_compact_tokens(total_tok)
         token_kicker = "TOKENS PROCESSED"
         if api_sources:
-            token_sub = f"Live API: {', '.join(api_sources)}"
+            token_sub = "Live API Sync · Auto-tracked"
             token_mode = "LIVE API"
         else:
             token_sub = monthly_rate_lbl if monthly_rate_lbl else "Tracked · telemetry.json"
@@ -925,7 +925,7 @@ def generate_ai_engine_card(theme_name: str, stats: dict) -> str:
 
   <!-- Bottom Left: Model Routing -->
   <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="{lx+14}" y="{ly+21}" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0">MULTI-AGENT &amp; MODEL ROUTING</text>
+  <text x="{lx+14}" y="{ly+21}" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0">AGENTIC WORKLOAD ALLOCATION</text>
   <text x="{lx+lw-14}" y="{ly+21}" text-anchor="end" fill="{t['cyan']}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600">ORCHESTRATED</text>
   {''.join(model_rows)}
 
