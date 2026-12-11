@@ -12,13 +12,13 @@
 
 <div align="center">
   <a href="https://socopwa.com">
-    <img src="https://img.shields.io/badge/WEBSITE-socopwa.com-0a0b0d?style=for-the-badge&logo=vercel&logoColor=22d3ee&labelColor=111318" alt="Website" />
+    <img src="https://img.shields.io/badge/WEB-socopwa.com-0a0b0d?style=for-the-badge&logo=vercel&logoColor=22d3ee&labelColor=111318" alt="Website" />
   </a>
   <a href="https://www.linkedin.com/company/socopwa">
-    <img src="https://img.shields.io/badge/LINKEDIN-SOCO%20PWA-0a0b0d?style=for-the-badge&logo=linkedin&logoColor=22d3ee&labelColor=111318" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LINKEDIN-SOCO%20PWA-0a0b0d?style=for-the-badge&labelColor=111318" alt="LinkedIn" />
   </a>
   <a href="https://cal.com/socopwa/soco-pwa-consultation-meeting">
-    <img src="https://img.shields.io/badge/BOOK%20A%20CALL-Cal.com-0a0b0d?style=for-the-badge&logo=caldotcom&logoColor=22d3ee&labelColor=111318" alt="Book a Consultation" />
+    <img src="https://img.shields.io/badge/BOOK-Cal.com-0a0b0d?style=for-the-badge&logo=caldotcom&logoColor=22d3ee&labelColor=111318" alt="Book a Consultation" />
   </a>
   <a href="https://github.com/SOCO-PWA">
     <img src="https://img.shields.io/badge/ORG-@SOCO--PWA-0a0b0d?style=for-the-badge&logo=github&logoColor=22d3ee&labelColor=111318" alt="SOCO-PWA Org" />
