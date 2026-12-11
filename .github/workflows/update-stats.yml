@@ -1,1 +1,55 @@
-# init
+name: Refresh Live Shipping Telemetry
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate live telemetry & 3D skyline SVGs
+        env:
+          GITHUB_USERNAME: AgnusSOCO
+          START_YEAR: "2024"
+          MIN_REPO_DISPLAY: "150"
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python3 scripts/generate_stats.py
+
+      - name: Generate animated contribution snake (dark & light)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: AgnusSOCO
+          outputs: |
+            assets/snake-dark.svg?palette=github-dark&color_snake=#22d3ee&color_dots=#15171a,#0e4a5e,#0891b2,#06b6d4,#22d3ee
+            assets/snake-light.svg?palette=github-light&color_snake=#0891b2&color_dots=#ebedf0,#cffafe,#67e8f9,#06b6d4,#0891b2
+
+      - name: Commit and push updated visuals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --staged --quiet; then
+            echo "No telemetry changes to commit."
+          else
+            git commit -m "chore: refresh live shipping telemetry [skip ci]"
+            git push
+          fi
