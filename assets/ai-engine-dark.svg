@@ -20,7 +20,7 @@
       <rect x="216.0" y="65" width="62.0" height="19" rx="9.5" fill="#082f3a" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1"/>
       <text x="247.0" y="78" text-anchor="middle" fill="#22d3ee" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700">AUDITED</text>
       <text x="38" y="118" fill="#22d3ee" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">~1.03B</text>
-      <text x="38" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">~58.3M/mo · Codebase-audited</text>
+      <text x="38" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">~58.4M/mo · Codebase-audited</text>
     </g>
     <g>
       <rect x="307" y="54" width="266" height="96" rx="12" fill="#111318" stroke="#222731" stroke-width="1"/>
@@ -37,39 +37,39 @@
       <text x="604" y="79" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" letter-spacing="0.8">AGENT-DRIVEN PUSHES</text>
       <rect x="771.5" y="65" width="72.5" height="19" rx="9.5" fill="#062b21" stroke="#10b981" stroke-opacity="0.4" stroke-width="1"/>
       <text x="807.8" y="78" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700">50/52 WKS</text>
-      <text x="604" y="118" fill="#f59e0b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">2,538+</text>
+      <text x="604" y="118" fill="#f59e0b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">2,540+</text>
       <text x="604" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">70% autonomous · Best wk 235 (2026-W41)</text>
     </g>
 
   <!-- Bottom Left: Model Routing -->
   <rect x="24" y="164" width="478" height="110" rx="12" fill="#111318" stroke="#222731" stroke-width="1"/>
-  <text x="38" y="185" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" letter-spacing="1.0">MULTI-AGENT &amp; MODEL ROUTING</text>
+  <text x="38" y="185" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" letter-spacing="1.0">AGENTIC WORKLOAD ALLOCATION</text>
   <text x="488" y="185" text-anchor="end" fill="#22d3ee" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600">ORCHESTRATED</text>
   
     <circle cx="42" cy="202" r="3" fill="#22d3ee"/>
-    <text x="52" y="205.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Devin AI</text>
+    <text x="52" y="205.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Autonomous PR Agents</text>
     <rect x="198" y="198" width="116" height="7.5" rx="3.75" fill="#1b1f27"/>
     <rect x="198" y="198" width="60.3" height="7.5" rx="3.75" fill="#22d3ee"/>
     <text x="346" y="205.5" text-anchor="end" fill="#22d3ee" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">52%</text>
-    <text x="488" y="205.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Autonomous PRs</text>
+    <text x="488" y="205.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Full-Stack Ship</text>
     <circle cx="42" cy="220" r="3" fill="#3b82f6"/>
-    <text x="52" y="223.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Claude Opus / Sonnet</text>
+    <text x="52" y="223.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Architecture &amp; Core</text>
     <rect x="198" y="216" width="116" height="7.5" rx="3.75" fill="#1b1f27"/>
     <rect x="198" y="216" width="27.8" height="7.5" rx="3.75" fill="#3b82f6"/>
     <text x="346" y="223.5" text-anchor="end" fill="#3b82f6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">24%</text>
-    <text x="488" y="223.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Agents &amp; Core</text>
+    <text x="488" y="223.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">System Design</text>
     <circle cx="42" cy="238" r="3" fill="#f59e0b"/>
-    <text x="52" y="241.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">GPT / Codex / Copilot</text>
+    <text x="52" y="241.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Reasoning &amp; Audits</text>
     <rect x="198" y="234" width="116" height="7.5" rx="3.75" fill="#1b1f27"/>
     <rect x="198" y="234" width="17.4" height="7.5" rx="3.75" fill="#f59e0b"/>
     <text x="346" y="241.5" text-anchor="end" fill="#f59e0b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">15%</text>
-    <text x="488" y="241.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Reasoning &amp; Dev</text>
+    <text x="488" y="241.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Tests &amp; Checks</text>
     <circle cx="42" cy="256" r="3" fill="#10b981"/>
-    <text x="52" y="259.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Manus / Cursor / Edge</text>
+    <text x="52" y="259.5" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600">Zero-Trust &amp; Edge</text>
     <rect x="198" y="252" width="116" height="7.5" rx="3.75" fill="#1b1f27"/>
     <rect x="198" y="252" width="10.4" height="7.5" rx="3.75" fill="#10b981"/>
     <text x="346" y="259.5" text-anchor="end" fill="#10b981" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">9%</text>
-    <text x="488" y="259.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Agentic Ops</text>
+    <text x="488" y="259.5" text-anchor="end" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8">Private Runtime</text>
 
   <!-- Bottom Right: Autonomous Loop -->
   <rect x="518" y="164" width="338" height="110" rx="12" fill="#111318" stroke="#222731" stroke-width="1"/>
@@ -90,5 +90,5 @@
     <circle cx="826" cy="213" r="2.6" fill="#10b981" class="pulse-dot"/>
     <text x="756" y="230" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700">EXECUTE</text>
     
-  <text x="534" y="259" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0">100+ CENTURY: <tspan fill="#f59e0b" font-weight="700">3d</tspan> · 50+ HYPER: <tspan fill="#22d3ee" font-weight="700">10d</tspan> · 30D: <tspan fill="#f5f7fa" font-weight="700">305</tspan></text>
+  <text x="534" y="259" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0">100+ CENTURY: <tspan fill="#f59e0b" font-weight="700">3d</tspan> · 50+ HYPER: <tspan fill="#22d3ee" font-weight="700">10d</tspan> · 30D: <tspan fill="#f5f7fa" font-weight="700">308</tspan></text>
 </svg>
