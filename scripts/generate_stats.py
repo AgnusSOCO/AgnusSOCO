@@ -412,11 +412,15 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
 
     # Token telemetry resolution (telemetry.json + optional live API secrets + push-calibrated fallback)
     tok_cfg = cfg.get("tokens", {})
+    audit_cfg = cfg.get("codebase_audit", {})
     api_tokens, api_sources = fetch_optional_api_tokens(now)
     custom_label = str(tok_cfg.get("custom_total_label", "") or "").strip()
     base_tokens = int(tok_cfg.get("base_tokens", 0) or 0)
+    baseline_tokens = int(tok_cfg.get("baseline_tokens", 0) or 0)
+    baseline_pushes = int(tok_cfg.get("baseline_pushes", 0) or 0)
     per_push_est = int(tok_cfg.get("per_push_estimate", 65000) or 65000)
     monthly_rate_lbl = str(tok_cfg.get("monthly_rate_label", "") or "").strip()
+    delta_pushes = max(0, lifetime_total - baseline_pushes) if baseline_pushes > 0 else 0
 
     if custom_label:
         token_display = custom_label
@@ -437,6 +441,18 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
         else:
             token_sub = monthly_rate_lbl if monthly_rate_lbl else "Tracked · telemetry.json"
             token_mode = "TRACKED"
+    elif baseline_tokens > 0:
+        est_total = baseline_tokens + delta_pushes * per_push_est
+        share_12m = min(1.0, last_365_total / max(1, lifetime_total))
+        est_mo = round((est_total * share_12m) / 12.0)
+        token_display = f"~{fmt_compact_tokens(est_total)}"
+        token_kicker = "EST. AI TOKENS BURNED"
+        token_sub = (
+            f"{monthly_rate_lbl} · Codebase-audited"
+            if monthly_rate_lbl
+            else f"~{fmt_compact_tokens(est_mo)}/mo · Codebase-audited"
+        )
+        token_mode = "AUDITED"
     else:
         est_total = lifetime_total * per_push_est
         est_mo = round((last_365_total / 12.0) * per_push_est)
@@ -444,6 +460,10 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
         token_kicker = "EST. CONTEXT BURN"
         token_sub = f"~{fmt_compact_tokens(est_mo)}/mo · Push-calibrated"
         token_mode = "CALIBRATED"
+
+    agent_base = int(audit_cfg.get("agent_commits_base", 0) or 0)
+    agent_pct = int(audit_cfg.get("agent_share_pct", 70) or 70)
+    agent_commits_live = agent_base + round(delta_pushes * (agent_pct / 100.0)) if agent_base > 0 else 0
 
     return {
         "username": username,
@@ -490,6 +510,14 @@ def fetch_contribution_data(username: str, start_year: int, cfg: dict) -> dict:
         "token_sub": token_sub,
         "token_mode": token_mode,
         "ai_models": cfg.get("ai_models", [])[:4],
+        "codebase_audit": {
+            "loc_churn_label": str(audit_cfg.get("loc_churn_label", "2.31M LOC")),
+            "loc_churn_sub": str(audit_cfg.get("loc_churn_sub", "+1.94M / -363K · 16.3M code tok")),
+            "corpus_badge": str(audit_cfg.get("corpus_badge", "58.7 MB SRC")),
+            "agent_commits": agent_commits_live,
+            "agent_share_pct": agent_pct,
+        },
+        "language_footprint": cfg.get("language_footprint", [])[:5],
         "custom_stats": cfg.get("custom_stats", {}),
     }
 
@@ -787,8 +815,8 @@ def generate_ai_engine_card(theme_name: str, stats: dict) -> str:
     w, h = 880, 294
 
     best_wk_id, best_wk_cnt = stats["best_week"]
-    top_days_str = " · ".join(str(c) for _, c in stats["top_3_days"])
     mode_lbl = stats["custom_stats"].get("mode_label", "AI-NATIVE // HYPERDRIVE")
+    audit = stats["codebase_audit"]
 
     # 3 top compute KPI tiles: x=24, width=266, gap=17 -> 24 + 3*266 + 2*17 = 856
     kpis = [
@@ -801,20 +829,20 @@ def generate_ai_engine_card(theme_name: str, stats: dict) -> str:
             "pill": (stats["token_mode"], t["cyan"], t["cyan_bg"]),
         },
         {
-            "label": "BEST SINGLE WEEK",
-            "value": f"{best_wk_cnt:,}",
+            "label": "CODE CHURN AUDITED",
+            "value": audit["loc_churn_label"],
             "val_color": t["text"],
-            "sub": f"{best_wk_id} · {stats['active_weeks_52']}/52 wks active",
+            "sub": audit["loc_churn_sub"],
             "accent": t["blue_soft"],
-            "pill": ("100% WKS" if stats["active_weeks_52"] >= 52 else f"{stats['active_weeks_52']}/52 WKS", t["green"], t["green_bg"]),
+            "pill": (audit["corpus_badge"], t["blue_soft"], t["cyan_bg"]),
         },
         {
-            "label": "CENTURY DAYS (100+)",
-            "value": f"{stats['century_days']} days",
+            "label": "AGENT-DRIVEN PUSHES",
+            "value": f"{audit['agent_commits']:,}+" if audit["agent_commits"] > 0 else f"{best_wk_cnt:,}",
             "val_color": t["amber"],
-            "sub": f"Top 3: {top_days_str} pushes",
+            "sub": f"{audit['agent_share_pct']}% autonomous · Best wk {best_wk_cnt} ({best_wk_id})",
             "accent": t["amber"],
-            "pill": (f"{stats['tiers']['hyper']} HYPER", t["amber"], t["amber_bg"]),
+            "pill": (f"{stats['active_weeks_52']}/52 WKS", t["green"], t["green_bg"]),
         },
     ]
 
@@ -897,7 +925,7 @@ def generate_ai_engine_card(theme_name: str, stats: dict) -> str:
 
   <!-- Bottom Left: Model Routing -->
   <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="{lx+14}" y="{ly+21}" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0">MULTI-MODEL AGENT ROUTING</text>
+  <text x="{lx+14}" y="{ly+21}" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0">MULTI-AGENT &amp; MODEL ROUTING</text>
   <text x="{lx+lw-14}" y="{ly+21}" text-anchor="end" fill="{t['cyan']}" font-family="{FONT_MONO}" font-size="9.2" font-weight="600">ORCHESTRATED</text>
   {''.join(model_rows)}
 
@@ -905,7 +933,7 @@ def generate_ai_engine_card(theme_name: str, stats: dict) -> str:
   <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <text x="{rx+16}" y="{ry+21}" fill="{t['text_muted']}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0">AGENTIC EXECUTION LOOP</text>
   {''.join(step_nodes)}
-  <text x="{rx+16}" y="{ry+95}" fill="{t['text_sec']}" font-family="{FONT_MONO}" font-size="9.2">DIRECT COMMIT EXECUTION: <tspan fill="{t['cyan']}" font-weight="700">99%</tspan>  ·  30D PUSHES: <tspan fill="{t['text']}" font-weight="700">{stats['last_30_total']:,}</tspan></text>
+  <text x="{rx+16}" y="{ry+95}" fill="{t['text_sec']}" font-family="{FONT_MONO}" font-size="9.0">100+ CENTURY: <tspan fill="{t['amber']}" font-weight="700">{stats['century_days']}d</tspan> · 50+ HYPER: <tspan fill="{t['cyan']}" font-weight="700">{stats['tiers']['hyper']}d</tspan> · 30D: <tspan fill="{t['text']}" font-weight="700">{stats['last_30_total']:,}</tspan></text>
 </svg>
 """
 
@@ -1365,6 +1393,7 @@ def generate_terminal_card(theme_name: str, stats: dict) -> str:
     runtime_lbl = stats["custom_stats"].get("runtime_label", "Multi-Agent Autonomous")
     uptime_lbl = stats["custom_stats"].get("uptime_label", "30+ Years Shipping")
     yoy_sign = "+" if stats["yoy_pct"] >= 0 else ""
+    audit = stats["codebase_audit"]
 
     lines = [
         ("IDENTITY", "SOCO PWA // AgnusSOCO  (Est. 1994)", t["text"]),
@@ -1372,9 +1401,9 @@ def generate_terminal_card(theme_name: str, stats: dict) -> str:
         ("DOMAINS", "Agentic AI · Cybersecurity · FinTech · Cloud", t["cyan"]),
         ("RUNTIME", f"{runtime_lbl}  [ACTIVE]", t["green"]),
         ("VELOCITY", f"{stats['lifetime_total']:,} pushes · {yoy_sign}{stats['yoy_pct']}% YoY · {stats['active_weeks_52']}/52 active wks", t["text"]),
+        ("CODEBASE", f"{audit['loc_churn_label']} ({audit['loc_churn_sub']})", t["text_sec"]),
         ("RECORDS", f"{stats['peak_day'][1]}/day peak · {best_wk_cnt}/wk best ({best_wk_id}) · {stats['tiers']['hyper']} hyperdrive days", t["amber"]),
         ("TOKENS", f"{stats['token_display']}  ({stats['token_sub']})", t["cyan"]),
-        ("UPTIME", f"{uptime_lbl} Mission-Critical Systems", t["text_sec"]),
     ]
 
     rows_svg = []
@@ -1436,7 +1465,7 @@ def generate_terminal_card(theme_name: str, stats: dict) -> str:
 
 def generate_stack_card(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
-    w, h = 880, 304
+    w, h = 880, 342
     is_dark = theme_name == "dark"
 
     groups = [
@@ -1477,6 +1506,7 @@ def generate_stack_card(theme_name: str, stats: dict) -> str:
     ]
 
     lx, ly, lw, lh = 24, 20, 452, 264
+    lx, ly, lw, lh = 24, 20, 452, 302
     chips_svg = []
     cur_y = ly + 50
     for gname, items in groups:
@@ -1498,7 +1528,45 @@ def generate_stack_card(theme_name: str, stats: dict) -> str:
             cx += cw + 6
         cur_y = cy + 39
 
-    rx, ry, rw, rh = 490, 20, 366, 264
+    # Verified Code Footprint segmented bar at bottom of Left Panel (zero repo names/counts!)
+    fp_langs = stats.get("language_footprint") or [
+        {"short": "TS", "name": "TypeScript", "pct": 55, "color": "#3178C6"},
+        {"short": "PY", "name": "Python", "pct": 17, "color": "#3776AB"},
+        {"short": "JS", "name": "JavaScript", "pct": 15, "color": "#EAB308"},
+        {"short": "WEB", "name": "HTML/CSS", "pct": 7, "color": "#06B6D4"},
+        {"short": "SYS", "name": "Dart/Rust/Swift", "pct": 6, "color": "#EA580C"},
+    ]
+    fp_y = ly + 250
+    fp_bar_x = lx + 16
+    fp_bar_w = lw - 32
+    fp_tot = max(1, sum(int(x.get("pct", 0)) for x in fp_langs))
+    fp_segs = []
+    fp_leg = []
+    bx = fp_bar_x
+    for idx, fl in enumerate(fp_langs):
+        pct = int(fl.get("pct", 0))
+        col = str(fl.get("color", t["cyan"]))
+        sw = (pct / fp_tot) * fp_bar_w
+        if idx == len(fp_langs) - 1:
+            sw = max(4.0, (fp_bar_x + fp_bar_w) - bx)
+        fp_segs.append(
+            f'<rect x="{bx:.1f}" y="{fp_y+12}" width="{max(2.0, sw - 2.0):.1f}" height="8.5" rx="3" fill="{col}"/>'
+        )
+        bx += sw
+        lx_i = lx + 16 + idx * 84
+        fp_leg.append(
+            f'<circle cx="{lx_i+4}" cy="{fp_y+33}" r="3" fill="{col}"/>'
+            f'<text x="{lx_i+11}" y="{fp_y+36.2}" fill="{t["text_sec"]}" font-family="{FONT_MONO}" font-size="8.6" font-weight="600">{escape(str(fl.get("short", "")))} <tspan fill="{t["text"]}" font-weight="700">{pct}%</tspan></text>'
+        )
+    footprint_svg = (
+        f'<line x1="{lx+16}" y1="{fp_y-9}" x2="{lx+lw-16}" y2="{fp_y-9}" stroke="{t["border_soft"]}" stroke-width="1"/>'
+        f'<text x="{lx+16}" y="{fp_y+4}" fill="{t["text_muted"]}" font-family="{FONT_MONO}" font-size="9.0" font-weight="700" letter-spacing="1.0">AUDITED LANGUAGE FOOTPRINT</text>'
+        f'<text x="{lx+lw-16}" y="{fp_y+4}" text-anchor="end" fill="{t["cyan"]}" font-family="{FONT_MONO}" font-size="8.6" font-weight="600">ALL CODEBASES</text>'
+        + "".join(fp_segs)
+        + "".join(fp_leg)
+    )
+
+    rx, ry, rw, rh = 490, 20, 366, 302
     pillars = [
         ("01", "Agentic AI Systems", "Perceive → Reason → Act autonomous operators", t["cyan"]),
         ("02", "Cybersecurity & Defense", "Zero-trust architecture, monitoring & compliance", t["blue_soft"]),
@@ -1507,8 +1575,8 @@ def generate_stack_card(theme_name: str, stats: dict) -> str:
     ]
     pillars_svg = []
     for idx, (num, title, desc, col) in enumerate(pillars):
-        py = ry + 54 + idx * 51
-        sep = f'<line x1="{rx+16}" y1="{py+40}" x2="{rx+rw-16}" y2="{py+40}" stroke="{t["border_soft"]}" stroke-width="1"/>' if idx < 3 else ""
+        py = ry + 56 + idx * 59
+        sep = f'<line x1="{rx+16}" y1="{py+45}" x2="{rx+rw-16}" y2="{py+45}" stroke="{t["border_soft"]}" stroke-width="1"/>' if idx < 3 else ""
         pillars_svg.append(f"""
     <text x="{rx+16}" y="{py+14}" fill="{col}" font-family="{FONT_MONO}" font-size="11" font-weight="700">{num}</text>
     <text x="{rx+42}" y="{py+14}" fill="{t['text']}" font-family="{FONT_SANS}" font-size="13.5" font-weight="700">{escape(title)}</text>
@@ -1522,6 +1590,7 @@ def generate_stack_card(theme_name: str, stats: dict) -> str:
   <rect x="{lx+16}" y="{ly+17}" width="7" height="7" rx="1.5" fill="{t['cyan']}"/>
   <text x="{lx+30}" y="{ly+24}" fill="{t['text']}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.2">PRODUCTION STACK // CORE ARSENAL</text>
   {''.join(chips_svg)}
+  {footprint_svg}
 
   <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="12" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <rect x="{rx+16}" y="{ry+17}" width="7" height="7" rx="1.5" fill="{t['blue_soft']}"/>

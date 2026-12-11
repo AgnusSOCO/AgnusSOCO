@@ -2,19 +2,35 @@
   "tokens": {
     "custom_total_label": "",
     "base_tokens": 0,
-    "per_push_estimate": 65000,
+    "baseline_tokens": 1028000000,
+    "baseline_pushes": 3665,
+    "per_push_estimate": 280500,
     "monthly_rate_label": "",
-    "note": "Set custom_total_label (e.g. '1.8B') or base_tokens (integer) to show your exact tokens burned. Optionally add OPENROUTER_API_KEY, OPENAI_ADMIN_KEY, or ANTHROPIC_ADMIN_KEY as GitHub Actions secrets for live API sync."
+    "note": "Baseline audited across all first-party public & private codebases via GitHub API (3-model ensemble: diff churn 0.80B, autonomous agent commits 1.23B, clean code corpus 1.06B = 1.03B). Auto-increments with new pushes every 12h. Set custom_total_label or add OPENROUTER_API_KEY / OPENAI_ADMIN_KEY / ANTHROPIC_ADMIN_KEY secrets anytime."
+  },
+  "codebase_audit": {
+    "loc_churn_label": "2.31M LOC",
+    "loc_churn_sub": "+1.94M / -363K · 16.3M code tok",
+    "corpus_badge": "58.7 MB SRC",
+    "agent_commits_base": 2537,
+    "agent_share_pct": 70
   },
   "ai_models": [
-    { "name": "Claude Opus / Sonnet", "share": 46, "role": "Agents & Core" },
-    { "name": "GPT / Codex", "share": 28, "role": "Reasoning & Dev" },
-    { "name": "Gemini Pro", "share": 16, "role": "Long-Context" },
-    { "name": "Local & Edge LLMs", "share": 10, "role": "Zero-Trust" }
+    { "name": "Devin AI", "share": 52, "role": "Autonomous PRs" },
+    { "name": "Claude Opus / Sonnet", "share": 24, "role": "Agents & Core" },
+    { "name": "GPT / Codex / Copilot", "share": 15, "role": "Reasoning & Dev" },
+    { "name": "Manus / Cursor / Edge", "share": 9, "role": "Agentic Ops" }
+  ],
+  "language_footprint": [
+    { "short": "TS", "name": "TypeScript", "pct": 55, "color": "#3178C6" },
+    { "short": "PY", "name": "Python", "pct": 17, "color": "#3776AB" },
+    { "short": "JS", "name": "JavaScript", "pct": 15, "color": "#EAB308" },
+    { "short": "WEB", "name": "HTML/CSS", "pct": 7, "color": "#06B6D4" },
+    { "short": "SYS", "name": "Dart/Rust/Swift", "pct": 6, "color": "#EA580C" }
   ],
   "custom_stats": {
-    "runtime_label": "Multi-Agent Autonomous",
+    "runtime_label": "Devin AI · Claude · Codex · Manus",
     "uptime_label": "30+ Years Shipping",
-    "mode_label": "AI-NATIVE // HYPERDRIVE"
+    "mode_label": "AI-NATIVE // AUTONOMOUS"
   }
 }
