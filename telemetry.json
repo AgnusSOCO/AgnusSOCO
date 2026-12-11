@@ -16,10 +16,10 @@
     "agent_share_pct": 70
   },
   "ai_models": [
-    { "name": "Devin AI", "share": 52, "role": "Autonomous PRs" },
-    { "name": "Claude Opus / Sonnet", "share": 24, "role": "Agents & Core" },
-    { "name": "GPT / Codex / Copilot", "share": 15, "role": "Reasoning & Dev" },
-    { "name": "Manus / Cursor / Edge", "share": 9, "role": "Agentic Ops" }
+    { "name": "Autonomous PR Agents", "share": 52, "role": "Full-Stack Ship" },
+    { "name": "Architecture & Core", "share": 24, "role": "System Design" },
+    { "name": "Reasoning & Audits", "share": 15, "role": "Tests & Checks" },
+    { "name": "Zero-Trust & Edge", "share": 9, "role": "Private Runtime" }
   ],
   "language_footprint": [
     { "short": "TS", "name": "TypeScript", "pct": 55, "color": "#3178C6" },
@@ -29,7 +29,7 @@
     { "short": "SYS", "name": "Dart/Rust/Swift", "pct": 6, "color": "#EA580C" }
   ],
   "custom_stats": {
-    "runtime_label": "Devin AI · Claude · Codex · Manus",
+    "runtime_label": "Multi-Agent Autonomous Swarm",
     "uptime_label": "30+ Years Shipping",
     "mode_label": "AI-NATIVE // AUTONOMOUS"
   }
