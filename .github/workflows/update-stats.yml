@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/**"
+      - "telemetry.json"
       - ".github/workflows/update-stats.yml"
 
 permissions:
@@ -26,12 +27,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live telemetry & 3D skyline SVGs
+      - name: Generate live telemetry, AI compute & 3D skyline SVGs
         env:
           GITHUB_USERNAME: AgnusSOCO
           START_YEAR: "2024"
-          MIN_REPO_DISPLAY: "150"
-          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_ADMIN_KEY: ${{ secrets.OPENAI_ADMIN_KEY }}
+          ANTHROPIC_ADMIN_KEY: ${{ secrets.ANTHROPIC_ADMIN_KEY }}
         run: python3 scripts/generate_stats.py
 
       - name: Generate animated contribution snake (dark & light)
