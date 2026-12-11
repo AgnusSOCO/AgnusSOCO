@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" fill="none" role="img" aria-label="SOCO PWA — AgnusSOCO">
+  <defs>
+    <pattern id="dotGrid-light" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.55"/>
+    </pattern>
+    <radialGradient id="glowCyan-light" cx="15%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue-light" cx="92%" cy="88%" r="46%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#0891b2" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#2563eb" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="heroClip-light">
+      <rect x="0.5" y="0.5" width="879" height="235" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .orbit-spin {
+      transform-origin: 116px 118px;
+      animation: spin 42s linear infinite;
+    }
+    .orbit-spin-rev {
+      transform-origin: 116px 118px;
+      animation: spinRev 60s linear infinite;
+    }
+    .pulse-dot {
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .pulse-core {
+      animation: pulseCore 3.2s ease-in-out infinite;
+    }
+    .scan-line {
+      animation: scanSlide 7s ease-in-out infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes pulseCore {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes scanSlide {
+      0% { transform: translateX(-220px); opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { transform: translateX(220px); opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#heroClip-light)">
+    <rect x="0" y="0" width="880" height="236" fill="#ffffff"/>
+    <rect x="0" y="0" width="880" height="236" fill="url(#dotGrid-light)"/>
+    <rect x="0" y="0" width="880" height="236" fill="url(#glowCyan-light)"/>
+    <rect x="0" y="0" width="880" height="236" fill="url(#glowBlue-light)"/>
+
+    <!-- Subtle orbital telemetry rings around logo -->
+    <circle cx="116" cy="118" r="78" stroke="#0891b2" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 7" class="orbit-spin"/>
+    <circle cx="116" cy="118" r="68" stroke="#d8dee4" stroke-width="1" stroke-dasharray="24 14" class="orbit-spin-rev"/>
+
+    <!-- SOCO PWA official geometric orbital emblem -->
+    
+  <g transform="translate(49.33, 51.33) scale(0.6667)">
+    <!-- Outer segmented ring (split at top & bottom + around 3 perimeter nodes) -->
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#0a0b0d" stroke-width="9.5"/>
+    <!-- Clean architectural top & bottom splits -->
+    <rect x="96" y="12" width="8" height="18" fill="#ffffff"/>
+    <rect x="96" y="170" width="8" height="18" fill="#ffffff"/>
+
+    <!-- Primary geodesic arc: top-right node to lower-left perimeter -->
+    <path d="M 157 44 A 118 118 0 0 0 74 176" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+
+    <!-- Curved arc: top-right node into central hub -->
+    <path d="M 157 44 A 86 86 0 0 1 106 105" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+
+    <!-- Curved arc: central hub to bottom-right node -->
+    <path d="M 106 105 A 96 96 0 0 1 153 162" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+
+    <!-- Crossing arc 1 (upper-left to center) with crisp gap halo -->
+    <path d="M 34 55 A 92 92 0 0 1 103 103" fill="none" stroke="#ffffff" stroke-width="14.5" stroke-linecap="round"/>
+    <path d="M 34 55 A 92 92 0 0 1 103 103" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+
+    <!-- Crossing arc 2 (left node to center) with crisp gap halo -->
+    <path d="M 20 103 A 104 104 0 0 1 103 105" fill="none" stroke="#ffffff" stroke-width="14.5" stroke-linecap="round"/>
+    <path d="M 20 103 A 104 104 0 0 1 103 105" fill="none" stroke="#0a0b0d" stroke-width="6.8" stroke-linecap="round"/>
+
+    <!-- Central hub node -->
+    <circle cx="104" cy="105" r="19.5" fill="#ffffff"/>
+    <circle cx="104" cy="105" r="15.5" fill="#0a0b0d"/>
+    <circle cx="104" cy="105" r="5.5" fill="#0891b2" class="pulse-core"/>
+
+    <!-- Perimeter Node 1: Top-Right -->
+    <circle cx="158" cy="44" r="13.5" fill="#ffffff"/>
+    <circle cx="158" cy="44" r="8.8" fill="#0891b2"/>
+
+    <!-- Perimeter Node 2: Left -->
+    <circle cx="20" cy="103" r="13.5" fill="#ffffff"/>
+    <circle cx="20" cy="103" r="8.8" fill="#0a0b0d"/>
+
+    <!-- Perimeter Node 3: Bottom-Right -->
+    <circle cx="153" cy="162" r="13.5" fill="#ffffff"/>
+    <circle cx="153" cy="162" r="8.8" fill="#0a0b0d"/>
+  </g>
+
+    <!-- Top status pill -->
+    <rect x="224" y="34" width="268" height="26" rx="13" fill="#ecfeff" stroke="#0891b2" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="240" cy="47" r="4" fill="#0891b2" class="pulse-dot"/>
+    <text x="252" y="51" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">SHIPPING DAILY · LAS VEGAS × CDMX</text>
+
+    <!-- Right-side heritage tag -->
+    <text x="844" y="51" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" letter-spacing="1.0">EST. 1994 // 30+ YRS ENGINEERING</text>
+
+    <!-- Brand Title + Handle -->
+    <text x="224" y="109" fill="#0a0b0d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.3">SOCO PWA</text>
+    <text x="466" y="109" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="-0.3">/ AgnusSOCO</text>
+
+    <!-- Tagline -->
+    <text x="225" y="141" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400">We build the systems that run what matters — trusted by banks, gov &amp; enterprises.</text>
+
+    <!-- Divider -->
+    <line x1="224" y1="166" x2="844" y2="166" stroke="#d8dee4" stroke-width="1"/>
+
+    <!-- Bottom capability bar -->
+    <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.7">
+      <circle cx="230" cy="193" r="3" fill="#0891b2"/>
+      <text x="240" y="197" fill="#475569">AGENTIC AI</text>
+
+      <circle cx="348" cy="193" r="3" fill="#3b82f6"/>
+      <text x="358" y="197" fill="#475569">CYBERSECURITY</text>
+
+      <circle cx="490" cy="193" r="3" fill="#d97706"/>
+      <text x="500" y="197" fill="#475569">MISSION-GRADE SOFTWARE</text>
+
+      <circle cx="690" cy="193" r="3" fill="#059669"/>
+      <text x="700" y="197" fill="#475569">CLOUD &amp; FINTECH</text>
+    </g>
+
+    <!-- Animated bottom scanline -->
+    <rect x="0" y="233" width="880" height="3" fill="#e5e9ef"/>
+    <rect x="200" y="233" width="480" height="3" fill="url(#accentBar-light)" class="scan-line"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="235" rx="16" stroke="#d8dee4" stroke-width="1"/>
+</svg>
