@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="272" viewBox="0 0 880 272" fill="none" role="img" aria-label="SOCO PWA Live Mission Control Terminal">
+  <defs>
+    <clipPath id="termClip-light">
+      <rect x="0.5" y="0.5" width="879" height="271" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .blink { animation: blink 1.1s step-end infinite; }
+    .pulse-core { animation: pulseCore 3s ease-in-out infinite; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 50.1%, 100% { opacity: 0; } }
+    @keyframes pulseCore { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.4; } }
+  </style>
+
+  <g clip-path="url(#termClip-light)">
+    <rect x="0" y="0" width="880" height="272" fill="#ffffff"/>
+
+    <!-- Terminal Title Bar -->
+    <rect x="0" y="0" width="880" height="38" fill="#eef2f6"/>
+    <line x1="0" y1="38" x2="880" y2="38" stroke="#d8dee4" stroke-width="1"/>
+    <circle cx="24" cy="19" r="5" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="42" cy="19" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+    <circle cx="60" cy="19" r="5" fill="#10b981" fill-opacity="0.85"/>
+    <text x="440" y="23" text-anchor="middle" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600">soco@agnus-core: ~/telemetry — zsh</text>
+    <text x="856" y="23" text-anchor="end" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">PID 1994 · LIVE</text>
+
+    <!-- Left Orbital Sigil Box -->
+    <rect x="24" y="54" width="176" height="196" rx="12" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+    
+  <g transform="translate(54.86, 94.86) scale(0.5714)">
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#0a0b0d" stroke-width="9.5"/>
+    <rect x="96" y="12" width="8" height="18" fill="#ffffff"/>
+    <rect x="96" y="170" width="8" height="18" fill="#ffffff"/>
+    <path d="M 157 44 A 118 118 0 0 0 74 176" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M 157 44 A 86 86 0 0 1 106 105" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M 106 105 A 96 96 0 0 1 153 162" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M 34 55 A 92 92 0 0 1 103 103" fill="none" stroke="#ffffff" stroke-width="14.5" stroke-linecap="round"/>
+    <path d="M 34 55 A 92 92 0 0 1 103 103" fill="none" stroke="#0a0b0d" stroke-width="7.2" stroke-linecap="round"/>
+    <path d="M 20 103 A 104 104 0 0 1 103 105" fill="none" stroke="#ffffff" stroke-width="14.5" stroke-linecap="round"/>
+    <path d="M 20 103 A 104 104 0 0 1 103 105" fill="none" stroke="#0a0b0d" stroke-width="6.8" stroke-linecap="round"/>
+    <circle cx="104" cy="105" r="19.5" fill="#ffffff"/>
+    <circle cx="104" cy="105" r="15.5" fill="#0a0b0d"/>
+    <circle cx="104" cy="105" r="5.5" fill="#0891b2" class="pulse-core"/>
+    <circle cx="158" cy="44" r="13.5" fill="#ffffff"/>
+    <circle cx="158" cy="44" r="8.8" fill="#0891b2"/>
+    <circle cx="20" cy="103" r="13.5" fill="#ffffff"/>
+    <circle cx="20" cy="103" r="8.8" fill="#0a0b0d"/>
+    <circle cx="153" cy="162" r="13.5" fill="#ffffff"/>
+    <circle cx="153" cy="162" r="8.8" fill="#0a0b0d"/>
+  </g>
+    <text x="112" y="232" text-anchor="middle" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" letter-spacing="1.2">SOCO // CORE</text>
+
+    <!-- Prompt Header -->
+    <text x="228" y="72" fill="#059669" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">soco@agnus-core</text>
+    <text x="334" y="72" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">:~$</text>
+    <text x="362" y="72" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600">soco-ctl status --telemetry --live</text>
+    <line x1="228" y1="81" x2="856" y2="81" stroke="#e5e9ef" stroke-width="1"/>
+
+    <text x="228" y="98" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">IDENTITY </text><text x="308" y="98" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="98" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">SOCO PWA // AgnusSOCO  (Est. 1994)</text><text x="228" y="118" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">HUBS     </text><text x="308" y="118" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="118" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">Las Vegas, NV (PST)  ×  Mexico City, CDMX</text><text x="228" y="138" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">DOMAINS  </text><text x="308" y="138" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="138" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">Agentic AI · Cybersecurity · FinTech · Cloud</text><text x="228" y="158" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">RUNTIME  </text><text x="308" y="158" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="158" fill="#059669" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">Multi-Agent Autonomous  [ACTIVE]</text><text x="228" y="178" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">VELOCITY </text><text x="308" y="178" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="178" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">3,665 pushes · +105% YoY · 50/52 active wks</text><text x="228" y="198" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">RECORDS  </text><text x="308" y="198" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="198" fill="#d97706" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">145/day peak · 235/wk best (2026-W41) · 10 hyperdrive days</text><text x="228" y="218" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">TOKENS   </text><text x="308" y="218" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="218" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">~238M  (~13.5M/mo · Push-calibrated)</text><text x="228" y="238" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="700">UPTIME   </text><text x="308" y="238" fill="#64748b" fill-opacity="0.6" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4">::</text><text x="334" y="238" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" font-weight="500">30+ Years Shipping Mission-Critical Systems</text>
+
+    <!-- Live Prompt Footer with blinking cursor -->
+    <text x="228" y="256" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700">❯</text>
+    <text x="244" y="256" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">BUILDING THE SYSTEMS THAT RUN WHAT MATTERS</text>
+    <rect x="514" y="245" width="7.5" height="13" rx="1.5" fill="#0891b2" class="blink"/>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="271" rx="16" stroke="#d8dee4" stroke-width="1"/>
+</svg>
