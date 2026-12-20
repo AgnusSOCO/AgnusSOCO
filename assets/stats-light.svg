@@ -11,7 +11,7 @@
   <rect x="556" y="14" width="138" height="22" rx="11" fill="#ecfeff" stroke="#0891b2" stroke-opacity="0.35" stroke-width="1"/>
   <circle cx="570" cy="25" r="3.2" fill="#0891b2" class="pulse-dot"/>
   <text x="631" y="28.5" text-anchor="middle" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700">AUTO-SYNC · 12H</text>
-  <text x="856" y="29" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">SYNCED · DEC 19, 2026</text>
+  <text x="856" y="29" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">SYNCED · DEC 20, 2026</text>
 
   
     <g>
@@ -50,9 +50,9 @@
     <g>
       <rect x="24" y="174" width="266" height="78" rx="12" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
       <text x="40" y="199" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8">CURRENT STREAK</text>
-      <circle cx="272" cy="196" r="4" fill="#0891b2" class="pulse-dot"/>
-      <text x="40" y="232" fill="#0891b2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6">5 days</text>
-      <text x="274" y="230" text-anchor="end" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">Dec 14 – Dec 18</text>
+      
+      <text x="40" y="232" fill="#0a0b0d" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.6">0 days</text>
+      <text x="274" y="230" text-anchor="end" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8">Ready for next push</text>
     </g>
     <g>
       <rect x="307" y="174" width="266" height="78" rx="12" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
