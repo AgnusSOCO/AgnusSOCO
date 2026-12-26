@@ -19,8 +19,8 @@
       <text x="38" y="79" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" letter-spacing="0.8">EST. AI TOKENS BURNED</text>
       <rect x="216.0" y="65" width="62.0" height="19" rx="9.5" fill="#082f3a" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1"/>
       <text x="247.0" y="78" text-anchor="middle" fill="#22d3ee" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700">AUDITED</text>
-      <text x="38" y="118" fill="#22d3ee" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">~10.81B</text>
-      <text x="38" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">~616M/mo · Codebase-audited</text>
+      <text x="38" y="118" fill="#22d3ee" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">~10.84B</text>
+      <text x="38" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">~618M/mo · Codebase-audited</text>
     </g>
     <g>
       <rect x="307" y="54" width="266" height="96" rx="12" fill="#111318" stroke="#222731" stroke-width="1"/>
@@ -37,7 +37,7 @@
       <text x="604" y="79" fill="#6e7784" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="600" letter-spacing="0.8">AGENT-DRIVEN PUSHES</text>
       <rect x="771.5" y="65" width="72.5" height="19" rx="9.5" fill="#062b21" stroke="#10b981" stroke-opacity="0.4" stroke-width="1"/>
       <text x="807.8" y="78" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.8" font-weight="700">50/52 WKS</text>
-      <text x="604" y="118" fill="#f59e0b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">2,598+</text>
+      <text x="604" y="118" fill="#f59e0b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.8">2,603+</text>
       <text x="604" y="138" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4">70% autonomous · Best wk 235 (2026-W41)</text>
     </g>
 
@@ -90,5 +90,5 @@
     <circle cx="826" cy="213" r="2.6" fill="#10b981" class="pulse-dot"/>
     <text x="756" y="230" fill="#f5f7fa" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700">EXECUTE</text>
     
-  <text x="534" y="259" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0">100+ CENTURY: <tspan fill="#f59e0b" font-weight="700">3d</tspan> · 50+ HYPER: <tspan fill="#22d3ee" font-weight="700">10d</tspan> · 30D: <tspan fill="#f5f7fa" font-weight="700">287</tspan></text>
+  <text x="534" y="259" fill="#9aa3ad" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0">100+ CENTURY: <tspan fill="#f59e0b" font-weight="700">3d</tspan> · 50+ HYPER: <tspan fill="#22d3ee" font-weight="700">10d</tspan> · 30D: <tspan fill="#f5f7fa" font-weight="700">295</tspan></text>
 </svg>
