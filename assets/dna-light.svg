@@ -24,12 +24,12 @@
   <rect x="380" y="20" width="476" height="132" rx="12" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="396" y="37" width="7" height="7" rx="1.5" fill="#d97706"/>
   <text x="410" y="44" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.1">PUSH INTENSITY BREAKDOWN</text>
-  <text x="840" y="44" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">291 ACTIVE DAYS</text>
-  <rect x="396.0" y="66" width="273.7" height="14" rx="4" fill="#0e7490"/><rect x="672.2" y="66" width="93.6" height="14" rx="4" fill="#3b82f6"/><rect x="768.3" y="66" width="54.0" height="14" rx="4" fill="#0891b2"/><rect x="824.7" y="66" width="12.8" height="14" rx="4" fill="#d97706"/>
+  <text x="840" y="44" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">292 ACTIVE DAYS</text>
+  <rect x="396.0" y="66" width="274.2" height="14" rx="4" fill="#0e7490"/><rect x="672.7" y="66" width="93.3" height="14" rx="4" fill="#3b82f6"/><rect x="768.5" y="66" width="53.8" height="14" rx="4" fill="#0891b2"/><rect x="824.8" y="66" width="12.7" height="14" rx="4" fill="#d97706"/>
   
     <rect x="396" y="91" width="8" height="8" rx="2" fill="#0e7490"/>
     <text x="409" y="98.5" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600">STEADY 1-9</text>
-    <text x="409" y="112" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">181d</text>
+    <text x="409" y="112" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">182d</text>
     <rect x="508" y="91" width="8" height="8" rx="2" fill="#3b82f6"/>
     <text x="521" y="98.5" fill="#64748b" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600">HEAVY 10-24</text>
     <text x="521" y="112" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">63d</text>
@@ -50,7 +50,7 @@
   <text x="636" y="188" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.0">BADGES UNLOCKED</text>
   
     <rect x="402" y="220.0" width="32" height="50.0" rx="5" fill="#0891b2" fill-opacity="1.0"/>
-    <text x="418" y="215.0" text-anchor="middle" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">3</text>
+    <text x="418" y="215.0" text-anchor="middle" fill="#0891b2" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">5</text>
     <text x="418" y="284" text-anchor="middle" fill="#0a0b0d" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700">Q1</text>
     <rect x="456" y="265.0" width="32" height="5.0" rx="5" fill="#3b82f6" fill-opacity="0.68"/>
     <text x="472" y="260.0" text-anchor="middle" fill="#475569" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" font-weight="700">0</text>
